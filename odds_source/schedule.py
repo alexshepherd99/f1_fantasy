@@ -31,9 +31,9 @@ SNAPSHOT_COLUMNS = (PRE_FP1_COLUMN, *SESSION_COLUMNS.values())
 _RACE_SESSION = "Race"
 _SESSION_SLOTS = range(1, 6)
 # Oddschecker's start time for a race need not be FastF1's: Brazil 2026 was
-# three hours apart. Race weekends are a week or more apart, so this cannot
-# pick the wrong race.
-_RACE_MATCH_TOLERANCE = timedelta(hours=12)
+# three hours late and Abu Dhabi 2026 a day early. Race starts are never under
+# six and a half days apart, so this cannot pick the wrong race.
+_RACE_MATCH_TOLERANCE = timedelta(days=2)
 # A session counts as done this long after its scheduled start
 _SESSION_DONE_AFTER = timedelta(hours=1)
 
@@ -70,7 +70,7 @@ def _race_start(event: pd.Series) -> datetime | None:
 def find_capture_point(page: SavedOddsPage, schedule: pd.DataFrame) -> CapturePoint:
     """Find the race a saved page prices, and the column its odds go in.
 
-    The race is the one whose start is within 12 hours of the page's. The column
+    The race is the one whose start is within two days of the page's. The column
     is that of the last session to have started an hour or more before the page
     was saved, or ``Odds_PreFP1`` when none has.
 

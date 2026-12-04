@@ -2,6 +2,7 @@
 
 What changed, newest first, one line each. The effort's docs carry the detail.
 
+- **2026-12-04** — Odds capture matches a saved page to the race starting within two days of the page's start, as Oddschecker gave Abu Dhabi 2026's race a day early
 - **2026-11-22** — FastF1's cache defaults to `~/.cache/fastf1` rather than one machine's SD card, and a chosen cache folder is saved only once it has been created
 - **2026-11-22** — PuLP pinned below 4, which drops the `PULP_CBC_CMD` solver the strategies use, so a fresh install works again
 - **2026-11-21** — FastF1's cache is set up through `Cache.configure`, replacing the deprecated `enable_cache` and its `FutureWarning`

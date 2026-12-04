@@ -42,6 +42,13 @@ def test_finds_the_race_whose_start_is_near_the_pages():
     assert point == CapturePoint(season=2026, race=20, column="Odds_Q")
 
 
+def test_finds_the_race_when_the_pages_start_is_a_day_early():
+    # Oddschecker gave Abu Dhabi 2026 a start a day before FastF1's
+    point = find_capture_point(_page(saved_at=_utc(6, 9), race_start=_utc(7, 17)), _SCHEDULE)
+
+    assert point == CapturePoint(season=2026, race=20, column="Odds_PreFP1")
+
+
 def test_stops_when_no_race_starts_near_the_pages():
     page = _page(saved_at=_utc(1, 12), race_start=_utc(4, 17))
 
