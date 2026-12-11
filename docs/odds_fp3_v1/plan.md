@@ -68,7 +68,12 @@ Update `R3`'s default only if R10 says so. Add the `BACKTEST_LOG.md` entry.
 
 ## Step 7 — Season-end rerun (R11)
 
-Once 2026 race 24 is captured and its metrics built, rerun and report it against step 6.
+Once 2026 race 23 is captured and its metrics built, rerun and report it against step 6.
+
+[2026-12-11: this step said race 24, but 2026 has 23 races. Race 23 was captured
+that day, along with its odds. Its metrics are not built yet:
+`data/fastf1_practice_rolling_metrics.csv` stops at race 22. Run
+`fast_f1.cli --season 2026 --race 23` first.]
 
 ## Step 8 — Close-out
 

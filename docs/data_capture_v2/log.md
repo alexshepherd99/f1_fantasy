@@ -1008,3 +1008,21 @@ Checks on the committed archive against the commit before, all passed:
 - The suite passed on the committed data (927).
 
 Steps 11 and 12 are now verified. Gate 2 and step 6's winter review remain.
+
+## 2026-12-11 — The season's end, run for real
+
+**The last race's capture.** Alex ran `live.cli` after Abu Dhabi, 2026 race 23,
+the season's last race. Its BoxBox step filled race 23's points for all 22
+drivers and 11 constructors and wrote no race 24, as BoxBox lists no round after
+it. Alex committed the result as `fa92788`. That copy is saved under
+`outputs/boxbox/`, stamped 2026-12-11 18:01 UTC. It was the first real run of a
+capture with no next race to price. No race-23 row is left without points.
+
+**The complete season (step 13).** Alex reports that this path has already run
+for real. A dry run (`boxbox.cli --dry-run`) at 18:09 UTC the same day showed it
+again. It reported "Season 2026, race 23: complete", wrote nothing and exited 0.
+BoxBox's data was generated 2026-12-07 and its prices are for round 25, so it
+still serves 2026. Step 13 is verified.
+
+The saved copies now run to the end of the season, so step 6's review can start
+once the winter copies are in. Gate 2 remains.

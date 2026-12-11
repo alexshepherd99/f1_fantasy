@@ -768,3 +768,19 @@ Fix A, having the script ask before writing a correction that changes prices, wa
 parked on 2026-11-13 until the capture after Las Vegas. That capture was clean
 (`data_capture_v2` Gate 1), so it is dropped, as agreed then. Confirmed by Alex. It
 is recorded under *Out of scope* in `requirements.md`.
+
+## 2026-12-11 — Step 8 run for real: the season's end
+
+Alex ran `live.cli` after Abu Dhabi, 2026 race 23, and committed the result as
+`fa92788`. The run captured race 23's points (`data_capture_v2`, same date),
+scored the race-23 row at 299, and reported that there was no race left to pick
+for. It saved no pick record, as designed. This is the real season end that the
+2026-11-13 entry listed as not yet run.
+
+**The points.** The archive gives 299 for race 23. For the drivers: PIA 28,
+VER 65 × 2 (DRS), BOR −13, COL 8 and PER 6. For the constructors: MCL 69 and
+MER 71. The team file's `Points` and `CalculatedPoints` both give 299, and Alex
+confirmed that it matches the app.
+
+Every 2026 row of `data/live_team.csv` is now scored. Gate 2, pre-season 2027,
+remains.

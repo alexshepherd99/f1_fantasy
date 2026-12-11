@@ -107,6 +107,7 @@ only, and Gate 2 verifies them.
     copy is still saved, and the earlier-race warnings are still shown.
     `live.collect.collect_boxbox` reports this as nothing to do, not as
     refused. Every other "already has points" case is still refused.
+    Verified on real data at the end of 2026 (log, 2026-12-11).
 
 14. ~~Seasons in the archive match `common.py`~~ — done (dev) 2026-11-14, see
     log *Step 14*. A test reads the archive
