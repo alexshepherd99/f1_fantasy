@@ -21,6 +21,7 @@ is positive in every season tested.
 | P2PM without race-4 reset (`StrategyMaxP2PMNoReset`) | [max_points_v1](docs/max_points_v1/) | 2026-09-29 | 2023, 2024, 2025 | +1.8, −32.3, −168.0 | No, 1 of 3 seasons | Keep the race-4 chip |
 | FastF1 signal (`FastF1_RuleRise2p5`) | [fastf1_v2](docs/fastf1_v2/) | 2026-11-08 | 2025, 2026 to race 18 | +35.9, +338.0 | Yes, 2 of 2 seasons | Beats P2PM; 2026 is the fair read |
 | Odds and FP3 race-1 pick (`StrategyOddsFP3`) | [odds_fp3_v1](docs/odds_fp3_v1/) | 2026-11-24 | 2026, 15 normal weekends | Not compared: a single-race test against its own 50/50 mix | Not tested | 50/50 clearly beats price and random picks; level with betting odds and the other mixes |
+| FastF1 signal, 2026 to the season's end (`FastF1_RuleRise2p5`) | [fastf1_v2](docs/fastf1_v2/) | 2026-12-11 | 2026, all 23 races | +381.8 | Yes, 1 of 1 season | Lead held and grew: +43.7 over races 19–23 |
 | Odds and FP3 race-1 pick, season-end rerun (`StrategyOddsFP3`) | [odds_fp3_v1](docs/odds_fp3_v1/) | 2026-12-11 | 2026, 17 normal weekends | Not compared: a single-race test against its own 50/50 mix | Not tested | Same answer: 50/50 stays; the gaps to the other mixes and betting odds narrowed |
 
 ## Zero-stop and Max budget controls — `backtest_v1` (2026-09-18)
@@ -236,6 +237,39 @@ The live team stays on P2PM for the rest of 2026. 2027 is the next fair test.
 **Full detail:** [`docs/fastf1_v2/log.md`](docs/fastf1_v2/log.md),
 *Step 18: findings*, which links to each step. The numbers come from
 `outputs/fastf1_v2_summary_2025.csv` and `outputs/fastf1_v2_summary_2026.csv`.
+
+## FastF1 signal, 2026 to the season's end — `fastf1_v2` (2026-12-11)
+
+**Question.** Does the lead over P2PM that `FastF1_RuleRise2p5` built through 2026 race
+18 hold to the end of the season?
+
+**Set-up.** As the entry above, on the same 1,500 teams (seed 1, 500 a band), now run to
+race 23. The setting is unchanged: `fastf1_retune_v1` found the tuning values still hold,
+and this rerun was to keep reward 2.5 whatever it found. Races 1–18 replay exactly as
+before, so only races 19–23 are new evidence.
+
+**Result: the lead held and grew.**
+
+| | Mean delta | Mean delta % | Median delta | p10 delta | Teams beating P2PM |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026, to race 18 | +338.0 | +9.2% | +336.5 | +156 | 98% |
+| 2026, all 23 races | +381.8 | +7.8% | +364.0 | +148 | 97% |
+| Races 19–23 alone | +43.7 | | +35.5 | −69 | 65% |
+
+**In one line:** over the whole of 2026 the strategy beat P2PM by 382 points a team, and
+the five races nobody had seen added 44 to the lead.
+
+**Key findings.**
+
+- **The new races agree with the old,** but they are only five races, and race 13 still
+  gives 205 of the season's lead. 2026 is one season. 2027 is the next fair test.
+- **Every band is alike,** at 380 to 383 points ahead.
+- **P2PM's race-4 chip was worth 163 points a team** over the season. Without it, P2PM
+  trails FastF1 by 544.
+
+**Full detail:** [`docs/fastf1_v2/log.md`](docs/fastf1_v2/log.md), *After the effort:
+2026 rerun to the season's end*. The numbers come from
+`outputs/fastf1_v2_rerun_summary_2026.csv`.
 
 ## Odds and FP3 race-1 pick — `odds_fp3_v1` (2026-11-24)
 

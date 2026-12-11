@@ -60,7 +60,8 @@ figure. In 2023–25 no season was more than 13% from the pooled figure.
 Any new values apply from 2027. The `BACKLOG.md` item *Rerun `fastf1_v2`'s 2026
 back-test when the season finishes* keeps today's setting, reward 2.5, whatever this
 effort finds, so 2026 stays a season the setting was not chosen on. Decided by Alex
-2026-12-11.
+2026-12-11. [Run the same day on reward 2.5, and the item closed: see
+`docs/fastf1_v2/log.md`, *After the effort: 2026 rerun to the season's end*.]
 
 ## R5 — A kept, tested module
 

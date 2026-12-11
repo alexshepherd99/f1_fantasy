@@ -84,35 +84,6 @@ strategy needs it. The metric now also exists as
 `backtest/per_race.py:concentration`, matching the odds strategy's definition, so
 a lift has a tested reference to check itself against.
 
-## Rerun `fastf1_v2`'s 2026 back-test when the season finishes
-
-**For Alex, once the 2026 season is over.** The re-assessment of the tuning values
-that was to come first is now `fastf1_retune_v1`. Whatever it finds, this rerun
-keeps today's setting, reward 2.5, so 2026 stays a season the setting was not
-chosen on (its R4). That effort also found every 2026 race's metrics built with
-results, which is the check the first bullet below asks for.
-`fastf1_v2` step 17 ran 2026 only through race 18, the last race with a signal
-in `data/fastf1_practice_rolling_metrics.csv`. `FastF1_RuleRise2p5` was +338.0
-points a team ahead of P2PM there, with 205 of that from race 13
-(`docs/fastf1_v2/log.md`, *Step 17* and *Step 26*). `requirements.md` question 7
-agreed the rerun.
-
-- **Build the missing races first:** `fast_f1.cli --historical --season 2026`,
-  then check the metrics file holds every 2026 race with results, as step 3b.3
-  checked for rows built before a race had results.
-- **Add 2026 to `COMPLETED_SEASONS`** in `backtest/cli.py`.
-- **Run once,** seed 1, 500 teams a band, `FastF1_RuleRise2p5` and
-  `StrategyMaxP2PMNoReset`, into a new store, not `outputs/fastf1_v2_results.parquet`:
-  stored rows are keyed without the last race, so that store would return the
-  race-18 rows as if they were final.
-- **Read it as partly seen.** Races 1–18 are the ones already reported, so only
-  the races after 18 are new evidence, and a strategy that leads by 338 at race
-  18 is very likely to stay ahead. Report the lead gained or lost after race 18
-  on its own.
-
-Raised as `fastf1_v2` question 7, agreed 2026-11-01, and moved here at its close
-on 2026-11-08.
-
 ## Refit the signal's other 2023–25 fits with 2026
 
 `fast_f1/signal.py` holds three fits that leave 2026 out:

@@ -3679,3 +3679,84 @@ the rows with step 17's in `outputs/fastf1_v2_results.parquet`:
 
 The class through any script in `scripts/`, as none names it yet. A live pick, which needs the
 route in `BACKLOG.md`.
+
+## 2026-12-11 — After the effort: 2026 rerun to the season's end
+
+Agreed as question 7 and held in `BACKLOG.md` until 2026 finished. Run after
+`fastf1_retune_v1` found the tuning values still hold, and on today's setting, reward 2.5,
+whatever that found (its R4).
+
+### In plain language
+
+**Over the whole of 2026, `FastF1_RuleRise2p5` finishes 381.8 points a team ahead of P2PM,
+7.8%, and ahead on 97% of teams.** At race 18 it was 338.0 ahead, so it gained **43.7 more
+over races 19–23**, the five races nobody had seen. It is still a clear win, and the lead
+grew rather than shrank.
+
+- **The new evidence is small but on the same side.** Over races 19–23, FastF1 scored 1,292
+  points a team against P2PM's 1,249. It gained on 65% of teams. The typical gain was 36 points.
+  A tenth of teams lost 69 or more, and a tenth gained 170 or more.
+- **Every band is alike:** 380 to 383 points ahead over the season, and 43 to 44 over races
+  19–23.
+- **The worst tenth of teams is still 148 points ahead** over the season. At race 18 it was
+  156.
+- **P2PM's race-4 chip was worth 163 points a team** over the season, up from 131 at race 18.
+  FastF1 beats P2PM without the chip by 544.
+- **It finishes with more budget:** 138.0m against P2PM's 134.5m.
+
+What this does and does not show: 2026 is one season, and most of its lead (205 points)
+still comes from race 13 (step 26). Races 19–23 add five races of evidence that the lead
+holds, not a second season. The live team stayed on P2PM, as agreed. 2027 is the next fair
+test.
+
+### What was run
+
+- **The default seasons now include 2026.** `COMPLETED_SEASONS` in `backtest/cli.py` gained
+  2026 in its own commit, after the two tests that pin it were seen failing.
+- **Metrics.** Every 2026 race, 1 to 23, has 22 rows in the metrics file with results in every
+  row (`docs/fastf1_retune_v1/log.md`, *Scoping*), so none was built before its race had
+  results.
+- **The run.** `backtest.cli --seasons 2026 --sample-size 500 --seed 1 --strategies
+  FastF1_RuleRise2p5 StrategyMaxP2PMNoReset --output outputs/fastf1_v2_rerun_2026.parquet
+  --summary outputs/fastf1_v2_rerun_summary_2026.csv`, into a new store as the backlog item
+  said. Exit 0 in 40.2 minutes at a peak RSS of 356 MB, with no error or warning in the log.
+
+### The checks
+
+- **Before:** neither output file existed.
+- **After:** the log reads "skipped 0 simulations already in the store". The store holds 1,500
+  rows per label, every one stopping at race 23, with no duplicate label, season and team. The
+  teams are the same 1,500 as step 17's.
+- **The first 18 races replay as before.** Races 19–23 are read as each team's final delta
+  minus its step 17 delta at race 18. That holds only if the new run plays races 1–18 exactly
+  as step 17 did. 10 teams a band were re-simulated race by race through
+  `backtest/per_race.simulate_per_race`, under all three labels. At race 18, all 90 match step
+  17's rows on points, value, budget, unused budget, DRS driver and all seven assets. At race
+  23, all 90 match the new store's points and budget. A throwaway script made both checks and
+  is not kept.
+
+### Against P2PM
+
+Points a team, with the share of teams ahead of P2PM:
+
+| Label | (90, 95] | (95, 99.5] | (99.5, 100] | Pooled | Median | 10th percentile |
+| --- | --- | --- | --- | --- | --- | --- |
+| `FastF1_RuleRise2p5`, season | +379.6 (97%) | +382.4 (97%) | +383.4 (96%) | **+381.8 (97%)** | +364.0 | +147.7 |
+| `FastF1_RuleRise2p5`, races 19–23 | +43.9 | +43.9 | +43.3 | **+43.7 (65%)** | +35.5 | −69.0 |
+| `StrategyMaxP2PMNoReset`, season | −158.0 (15%) | −171.8 (13%) | −158.1 (16%) | **−162.6 (15%)** | −135.0 | −435.1 |
+| `StrategyMaxP2PMNoReset`, races 19–23 | −29.9 | −35.1 | −29.1 | **−31.4 (31%)** | 0.0 | −136.0 |
+
+As a percentage over the season, `FastF1_RuleRise2p5` is +7.8%, against +9.2% at race 18:
+the lead grew by 13% over races 19–23, and P2PM's total by 33%. The harness's verdict for 2026: it
+beats P2PM.
+
+| Label | Mean points | Median points | Mean final budget (1m) |
+| --- | --- | --- | --- |
+| `StrategyMaxP2PM` | 5,013.6 | 5,103.0 | 134.51 |
+| `FastF1_RuleRise2p5` | 5,395.3 | 5,433.5 | 137.98 |
+| `StrategyMaxP2PMNoReset` | 4,850.9 | 4,909.0 | 133.66 |
+
+### Not run
+
+No race-by-race split of races 19–23. The store keeps only each team's final row, so this
+gives the five races' total, not which of them carried it.
