@@ -75,6 +75,8 @@ that day, along with its odds. Its metrics are not built yet:
 `data/fastf1_practice_rolling_metrics.csv` stops at race 22. Run
 `fast_f1.cli --season 2026 --race 23` first.]
 
+[2026-12-11, later: race 23's metrics are now in the file, so this step can run.]
+
 ## Step 8 — Close-out
 
 `CHANGELOG.md` line, the `BACKLOG.md` state set to done, and update `CLAUDE.md` and
