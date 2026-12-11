@@ -17,7 +17,7 @@ from linear.strategy_zero_stop import StrategyZeroStop
 
 # Seasons run by default. Add a season here once it has finished; one in
 # progress is left out unless named with --seasons (R6)
-COMPLETED_SEASONS = [2023, 2024, 2025]
+COMPLETED_SEASONS = [2023, 2024, 2025, 2026]
 
 # fastf1_v2's chosen setting, from steps 22 and 23 (docs/fastf1_v2/log.md, *Step 23*), built on
 # the class that holds it in linear/ since step 27. The label is kept, so stored rows still match

@@ -2,6 +2,7 @@
 
 What changed, newest first, one line each. The effort's docs carry the detail.
 
+- **2026-12-11** — Back-tests run 2023–26 by default, now that 2026 has finished
 - **2026-12-11** — `fast_f1.tuning_measures` re-takes the FastF1 strategy's tuning measures each season end; with 2026 in, none moved, so its values and setting stand ([fastf1_retune_v1](docs/fastf1_retune_v1/))
 - **2026-12-11** — `StrategyOddsFP3` picks a race-1 team from odds and FP3 at an even mix, which a season-end rerun on 17 races confirmed ([odds_fp3_v1](docs/odds_fp3_v1/))
 - **2026-12-04** — Odds capture matches a saved page to the race starting within two days of the page's start, as Oddschecker gave Abu Dhabi 2026's race a day early

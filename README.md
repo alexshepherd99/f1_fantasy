@@ -52,7 +52,7 @@ PYTHONPATH=. venv/bin/python scripts/run_single_team.py
 The **backtest** module compares strategies against Max P2PM without simulating every starting team.  For each season it draws a seeded random sample of starting teams from three value bands — (90, 95], (95, 99.5] and (99.5, 100] — and simulates P2PM and each named challenger on the same teams, through the same engine as `run_single_team.py`.  Each challenger is then compared with P2PM team by team.
 
 ```bash
-# 500 teams per band over 2023-2025, challengers named explicitly
+# 500 teams per band over 2023-2026, challengers named explicitly
 PYTHONPATH=. venv/bin/python -m backtest.cli --strategies StrategyMaxBudget
 
 # smaller and quicker, or other seasons and band edges

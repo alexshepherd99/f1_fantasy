@@ -15,7 +15,7 @@ from linear.strategy_zero_stop import StrategyZeroStop
 def test_defaults():
     args = parse_arguments(["--strategies", "StrategyZeroStop"])
 
-    assert args.seasons == [2023, 2024, 2025]
+    assert args.seasons == [2023, 2024, 2025, 2026]
     assert args.sample_size == 500
     assert args.seed == 1
     assert args.bands == list(DEFAULT_BAND_EDGES)
@@ -24,7 +24,7 @@ def test_defaults():
 
 
 def test_completed_seasons_leave_out_the_season_in_progress():
-    assert COMPLETED_SEASONS == [2023, 2024, 2025]
+    assert COMPLETED_SEASONS == [2023, 2024, 2025, 2026]
 
 
 def test_registry_holds_the_existing_strategies_by_name():
