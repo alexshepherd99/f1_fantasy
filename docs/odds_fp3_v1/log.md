@@ -14,7 +14,8 @@ Requirements and plan live alongside in `requirements.md` and `plan.md`.
   level with the betting-odds strategy. See *Step 6*.
 - Step 7, the season-end rerun on 17 races, done 2026-12-11. **Same answer: no mix
   passes, and 50/50 stays.** See *Step 7*.
-- **Next:** step 8, the close-out.
+- Step 8, the close-out, done 2026-12-11. **The effort is done.** Live use at 2027
+  race 1 and a sprint race 1 remain as backlog items.
 
 ## 2026-11-24 — Scoping
 

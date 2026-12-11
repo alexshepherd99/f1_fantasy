@@ -84,3 +84,6 @@ that day, along with its odds. Its metrics are not built yet:
 
 `CHANGELOG.md` line, the `BACKLOG.md` state set to done, and update `CLAUDE.md` and
 `README.md` where the new strategy needs mentioning.
+
+[Done 2026-12-11: one line in `CLAUDE.md`'s list of strategies and one in
+`README.md`'s *Strategies*.]
