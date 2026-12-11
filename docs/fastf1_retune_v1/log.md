@@ -9,7 +9,7 @@ Requirements and plan live alongside in `requirements.md` and `plan.md`.
 - Step 2 done 2026-12-11: `fast_f1/tuning_measures.py`, with 15 tests.
 - Step 3 done 2026-12-11: **no measure moved, so the values and the setting hold.** See
   *Step 3*.
-- **Next:** step 4, the close-out.
+- Step 4, the close-out, done 2026-12-11. **The effort is done.**
 
 ## 2026-12-11 — Scoping
 

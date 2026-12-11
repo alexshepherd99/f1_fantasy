@@ -10,7 +10,7 @@ Efforts under `docs/`:
 | [`data_capture_v2`](docs/data_capture_v2/) | in progress |
 | [`fastf1_v1`](docs/fastf1_v1/) | done |
 | [`fastf1_v2`](docs/fastf1_v2/) | done |
-| [`fastf1_retune_v1`](docs/fastf1_retune_v1/) | in progress |
+| [`fastf1_retune_v1`](docs/fastf1_retune_v1/) | done |
 | [`indicator_analysis_v1`](docs/indicator_analysis_v1/) | done |
 | [`live_picks_v1`](docs/live_picks_v1/) | in progress |
 | [`max_points_v1`](docs/max_points_v1/) | done |

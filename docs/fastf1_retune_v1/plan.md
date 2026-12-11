@@ -38,3 +38,6 @@ plain language, with what they mean for the values and the setting.
 
 `CHANGELOG.md` line, `BACKLOG.md` state set to done, `CLAUDE.md` and `README.md` where
 the module needs mentioning.
+
+[Done 2026-12-11: one sentence in `CLAUDE.md`'s `fast_f1/` paragraph, and one short
+paragraph in `README.md`'s *FastF1 signal*.]
