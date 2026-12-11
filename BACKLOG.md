@@ -10,6 +10,7 @@ Efforts under `docs/`:
 | [`data_capture_v2`](docs/data_capture_v2/) | in progress |
 | [`fastf1_v1`](docs/fastf1_v1/) | done |
 | [`fastf1_v2`](docs/fastf1_v2/) | done |
+| [`fastf1_retune_v1`](docs/fastf1_retune_v1/) | in progress |
 | [`indicator_analysis_v1`](docs/indicator_analysis_v1/) | done |
 | [`live_picks_v1`](docs/live_picks_v1/) | in progress |
 | [`max_points_v1`](docs/max_points_v1/) | done |
@@ -83,43 +84,13 @@ strategy needs it. The metric now also exists as
 `backtest/per_race.py:concentration`, matching the odds strategy's definition, so
 a lift has a tested reference to check itself against.
 
-## Re-assess `StrategyFastF1`'s tuning values when 2026 finishes
-
-**For Alex, once the 2026 season is over.** `fastf1_v2` step 15.1 set the
-three values tried for each lever from measures on 2023–25 only:
-
-- negative penalty 6.5, 13 and 26;
-- budget reward 0.1, 0.25 and 0.5;
-- price-rise reward 5, 10 and 20.
-
-[2026-11-08: the price-rise reward was later rebuilt from the game's rules and
-tried at 5, 10 and 20, then 2.5 and 1.25, on 2025 alone. 2.5 was chosen
-(`docs/fastf1_v2/log.md`, *Step 23*). Its values were not set from these
-measures.]
-
-2026 was left out deliberately, as it is the season the verdict is judged on.
-Once it finishes, re-run the measures with 2026 included and decide whether the
-values, and the setting steps 16 and 23 chose from them, still hold. The measures are:
-
-- fantasy points per value unit;
-- what a negative costs, in value units;
-- value per 1m of price;
-- races left after each race.
-
-The method and the 2023–25 figures are in `docs/fastf1_v2/log.md`, *Step 15.1*.
-2026's results so far went negative more often than earlier seasons': 18.5% of
-driver results and 18.2% of constructor results. In 2023–25 the figures were 10%
-to 16% (`docs/fastf1_v2/log.md`, *Sizing the two levers in the brief*). So the
-penalty's values are the likeliest to move.
-
-This sits beside *Rerun `fastf1_v2`'s 2026 back-test when the season finishes*,
-below. Do this one first, as it may change what that rerun tests.
-
-Raised by Alex 2026-11-07, during `fastf1_v2` step 15.1.
-
 ## Rerun `fastf1_v2`'s 2026 back-test when the season finishes
 
-**For Alex, once the 2026 season is over, after the re-assessment above.**
+**For Alex, once the 2026 season is over.** The re-assessment of the tuning values
+that was to come first is now `fastf1_retune_v1`. Whatever it finds, this rerun
+keeps today's setting, reward 2.5, so 2026 stays a season the setting was not
+chosen on (its R4). That effort also found every 2026 race's metrics built with
+results, which is the check the first bullet below asks for.
 `fastf1_v2` step 17 ran 2026 only through race 18, the last race with a signal
 in `data/fastf1_practice_rolling_metrics.csv`. `FastF1_RuleRise2p5` was +338.0
 points a team ahead of P2PM there, with 205 of that from race 13
@@ -141,6 +112,19 @@ agreed the rerun.
 
 Raised as `fastf1_v2` question 7, agreed 2026-11-01, and moved here at its close
 on 2026-11-08.
+
+## Refit the signal's other 2023–25 fits with 2026
+
+`fast_f1/signal.py` holds three fits that leave 2026 out:
+
+- the negative-chance tables, built from `TABLE_SEASONS` (2023–25);
+- `POINTS_FROM_VALUE`, the points-from-value line, fitted on 2023–24;
+- 2026's floor and cap in `PRICE_RULES`, read from the archive's 2025–26 prices.
+
+Refitting any of them changes what `StrategyFastF1` picks, so each needs a
+back-test, judged on a season it was not fitted on.
+
+Left out of `fastf1_retune_v1` by Alex 2026-12-11.
 
 ## Model the game's other chips
 
