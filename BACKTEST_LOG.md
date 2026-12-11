@@ -21,6 +21,7 @@ is positive in every season tested.
 | P2PM without race-4 reset (`StrategyMaxP2PMNoReset`) | [max_points_v1](docs/max_points_v1/) | 2026-09-29 | 2023, 2024, 2025 | +1.8, −32.3, −168.0 | No, 1 of 3 seasons | Keep the race-4 chip |
 | FastF1 signal (`FastF1_RuleRise2p5`) | [fastf1_v2](docs/fastf1_v2/) | 2026-11-08 | 2025, 2026 to race 18 | +35.9, +338.0 | Yes, 2 of 2 seasons | Beats P2PM; 2026 is the fair read |
 | Odds and FP3 race-1 pick (`StrategyOddsFP3`) | [odds_fp3_v1](docs/odds_fp3_v1/) | 2026-11-24 | 2026, 15 normal weekends | Not compared: a single-race test against its own 50/50 mix | Not tested | 50/50 clearly beats price and random picks; level with betting odds and the other mixes |
+| Odds and FP3 race-1 pick, season-end rerun (`StrategyOddsFP3`) | [odds_fp3_v1](docs/odds_fp3_v1/) | 2026-12-11 | 2026, 17 normal weekends | Not compared: a single-race test against its own 50/50 mix | Not tested | Same answer: 50/50 stays; the gaps to the other mixes and betting odds narrowed |
 
 ## Zero-stop and Max budget controls — `backtest_v1` (2026-09-18)
 
@@ -285,3 +286,37 @@ strategy live at 2027 race 1 is a separate backlog item.
 **Full detail:** [`docs/odds_fp3_v1/log.md`](docs/odds_fp3_v1/log.md), *Step 6*. The
 numbers come from `outputs/odds_fp3_v1_races.csv` and
 `outputs/odds_fp3_v1_comparison.csv`.
+
+## Odds and FP3 race-1 pick, season-end rerun — `odds_fp3_v1` (2026-12-11)
+
+**Not a season-long comparison with P2PM.** It is the same single-race test as the
+entry above, rerun once 2026 had ended, as a check on it.
+
+**Set-up.** As above, on 17 normal weekends, adding races 22 and 23. The 15 earlier
+races scored exactly as before.
+
+**Result: the same answer. No mix clears the bar, so 50/50 stays.**
+
+| Against 50/50 | Mean gain, 15 races | Mean gain, 17 races | 95% interval, 17 races |
+| :--- | ---: | ---: | :--- |
+| FP3 alone | +10.7 | +7.8 | −18.4 to +34.7 |
+| Odds 0.25 | −7.8 | −8.6 | −25.9 to +9.3 |
+| Odds 0.75 | −6.1 | −6.8 | −16.4 to +2.6 |
+| Odds alone | −8.1 | −2.8 | −17.8 to +12.1 |
+| Betting odds (`StrategyBettingOdds`) | −13.8 | −4.7 | −31.1 to +22.8 |
+| Max budget | −75.5 | −70.2 | −103.1 to −37.2 |
+| Random teams (mean of 1,000) | −87.2 | −84.4 | −111.6 to −56.9 |
+
+**In one line:** the check agrees with the first run. 50/50 still clearly beats picking
+on price or at random, and still cannot be separated from the other mixes or the
+betting-odds strategy.
+
+**Key findings.**
+
+- **Both new races went against 50/50,** which scored 169 and 163, against 214 and 245
+  for the betting-odds strategy. Every gap to 50/50 narrowed, except that the 0.25 and
+  0.75 mixes fell slightly further behind. None of the gaps is measurable.
+
+**Full detail:** [`docs/odds_fp3_v1/log.md`](docs/odds_fp3_v1/log.md), *Step 7*. The
+numbers come from `outputs/odds_fp3_v1_races_season_end.csv` and
+`outputs/odds_fp3_v1_comparison_season_end.csv`.

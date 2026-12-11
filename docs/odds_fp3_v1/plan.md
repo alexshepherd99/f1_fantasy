@@ -77,6 +77,9 @@ that day, along with its odds. Its metrics are not built yet:
 
 [2026-12-11, later: race 23's metrics are now in the file, so this step can run.]
 
+[Done 2026-12-11: on 17 races no mix passed, the same answer as step 6, so R3 stays at
+0.5. See `log.md`, *Step 7*.]
+
 ## Step 8 — Close-out
 
 `CHANGELOG.md` line, the `BACKLOG.md` state set to done, and update `CLAUDE.md` and

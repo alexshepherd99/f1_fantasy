@@ -12,8 +12,9 @@ Requirements and plan live alongside in `requirements.md` and `plan.md`.
   back-test `backtest/race_one.py`, and its first run. **No mix cleared R10's bar, so the
   default stays 50/50.** The signal clearly beats max budget and random teams, and is
   level with the betting-odds strategy. See *Step 6*.
-- **Next:** step 7, the rerun once 2026 race 24 is captured and its metrics are built,
-  then step 8, the close-out.
+- Step 7, the season-end rerun on 17 races, done 2026-12-11. **Same answer: no mix
+  passes, and 50/50 stays.** See *Step 7*.
+- **Next:** step 8, the close-out.
 
 ## 2026-11-24 — Scoping
 
@@ -358,3 +359,58 @@ difference, and with 50/50 being somewhat worse. Two parts of the claim need car
   inside the noise.
 - **Over max budget and random teams the advantage is not luck.** Both intervals are
   wholly clear of zero, by 39 and 57 points a race at their nearest.
+
+## 2026-12-11 — Step 7: the season-end rerun
+
+### In plain language
+
+The same back-test was run again once the season had finished. It now covers 17 race
+weekends, after adding races 22 and 23. **The answer is the same as in November: no mix
+clears the bar, so 50/50 stays the default.** Under R11 this was a check, and it agrees,
+so there is nothing for Alex to decide.
+
+- **Races 1–21 came out exactly as before,** so the only change is the two new races.
+- **The two new races went against 50/50.** It scored 169 and 163. Odds alone scored
+  227 and 178, and the betting-odds strategy 214 and 245. FP3 alone scored 215 at race
+  22 and 88 at race 23.
+- **So the gaps narrowed, and none of them is measurable.** FP3 alone's lead over 50/50
+  fell from 10.7 to 7.8 points a race. The betting-odds strategy went from 13.8 behind
+  50/50 to 4.7 behind.
+- **The signal still clearly beats picking on price or at random,** by 70 and 84 points
+  a race.
+
+### Detail
+
+Run at commit `014c034` with
+`PYTHONPATH=. venv/bin/python -m backtest.race_one --output outputs/odds_fp3_v1_races_season_end.csv --comparison outputs/odds_fp3_v1_comparison_season_end.csv`,
+so step 6's files are kept. It found the 17 races R11 expected, as step 4's race finder
+needed no change: 1, 3, 6, 7, 8, 10, 11, 13, 14, 15, 16, 18, 19, 20, 21, 22 and 23. The
+run took about 25 seconds. Its rows for the 15 earlier races are identical to step 6's
+file, checked with `DataFrame.equals`.
+
+Against 50/50, gain in points per race (R10's bar: the whole interval above zero):
+
+| Label | Kind | Step 6 (15 races) | Step 7 (17 races) | 95% interval, step 7 | Passes |
+| :--- | :--- | ---: | ---: | :--- | :--- |
+| FP3 alone (`OddsFP3_w0`) | mix | +10.7 | +7.8 | −18.4 to +34.7 | No |
+| Odds 0.25 (`OddsFP3_w0p25`) | mix | −7.8 | −8.6 | −25.9 to +9.3 | No |
+| Odds 0.75 (`OddsFP3_w0p75`) | mix | −6.1 | −6.8 | −16.4 to +2.6 | No |
+| Odds alone (`OddsFP3_w1`) | mix | −8.1 | −2.8 | −17.8 to +12.1 | No |
+| Max budget | control | −75.5 | −70.2 | −103.1 to −37.2 | No |
+| Betting odds (`StrategyBettingOdds`) | control | −13.8 | −4.7 | −31.1 to +22.8 | No |
+| Random teams (mean of 1,000) | control | −87.2 | −84.4 | −111.6 to −56.9 | No |
+
+The two new races, each team picked from scratch under the race's cap (R8):
+
+| Race | Cap | FP3 alone | 0.25 | 50/50 | 0.75 | Odds alone | Betting odds | Max budget | Random |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 22 | 105.3 | 215 | 215 | 169 | 124 | 227 | 214 | 159 | 93 |
+| 23 | 105.9 | 88 | 88 | 163 | 183 | 178 | 245 | 111 | 113 |
+| **Mean, 17 races** | | **197.5** | **181.2** | **189.8** | **182.9** | **186.9** | **185.1** | **119.5** | **105.4** |
+
+- **The mixes picked quite different teams at both races.** At race 22, FP3 alone and
+  odds alone both held Mercedes with Antonelli as DRS, while 50/50 held Mercedes and Red
+  Bull with Hadjar as DRS. At race 23, FP3 alone held McLaren and Audi with Norris as DRS
+  and scored 88.
+- **R3 is unchanged:** the default stays `odds_weight = 0.5`. The November follow-up's
+  checks against betting odds were made after seeing the results and were not rerun.
